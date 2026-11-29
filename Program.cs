@@ -8,6 +8,7 @@ builder.Services.AddScoped<EspecialidadRepository>();
 builder.Services.AddScoped<OdontologoRepository>();
 builder.Services.AddScoped<TratamientoRepository>();
 builder.Services.AddScoped<CategoriaTratamientoRepository>();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
