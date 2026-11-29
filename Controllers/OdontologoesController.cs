@@ -24,6 +24,7 @@ public class OdontologoesController : Controller
         var (odontologo, totalRegistros) = await _repo.ObtenerOdontologoPaginadosSP(page, pageSize);
         ViewBag.PaginaActual = page;
         ViewBag.TotalPaginas = (int)Math.Ceiling((double)totalRegistros / pageSize);
+        ViewBag.Especialidades = await _context.Especialidades.ToDictionaryAsync(e => e.Id, e => e.Nombre);
         return View(odontologo);
     }
 
