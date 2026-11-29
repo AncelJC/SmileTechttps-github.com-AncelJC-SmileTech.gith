@@ -1,0 +1,535 @@
+﻿@{
+    ViewData["Title"] = "Panel principal";
+}
+
+<style>
+    .dashboard {
+        padding: 25px;
+        background: #f5f7fb;
+        min-height: 100vh;
+    }
+
+    .welcome-card {
+        background: linear-gradient(120deg, #1769aa, #2596be);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+        .welcome-card h2 {
+            font-weight: 700;
+        }
+
+    .stat-card {
+        background: white;
+        border: none;
+        border-radius: 15px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        transition: .3s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+        }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 15px;
+    }
+
+    .stat-number {
+        font-size: 27px;
+        font-weight: 700;
+        color: #263746;
+    }
+
+    .stat-label {
+        color: #8794a3;
+        font-size: 14px;
+    }
+
+    .module-card {
+        background: white;
+        border: none;
+        border-radius: 15px;
+        padding: 22px;
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: .3s;
+        box-shadow: 0 3px 15px rgba(0,0,0,.04);
+    }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            color: #1769aa;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+        }
+
+    .module-icon {
+        font-size: 28px;
+        color: #1769aa;
+        margin-bottom: 15px;
+    }
+
+    .module-card h6 {
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .module-card p {
+        color: #8794a3;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .section-title {
+        font-size: 19px;
+        font-weight: 700;
+        color: #263746;
+        margin-bottom: 18px;
+    }
+
+    .content-card {
+        background: white;
+        border: none;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        height: 100%;
+    }
+
+    .table th {
+        color: #8794a3;
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    .table td {
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .activity-item {
+        display: flex;
+        gap: 13px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f2f5;
+    }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+    .activity-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf3ff;
+        color: #1769aa;
+        font-size: 18px;
+    }
+
+    @@media(max-width:768px) {
+        .dashboard {
+            padding: 15px;
+        }
+
+        .welcome-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="dashboard">
+
+    <!-- BIENVENIDA -->
+    <div class="welcome-card">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2>¡Bienvenido a SmileTech!</h2>
+                <p class="mb-3">
+                    Sistema de gestión integral para consultorios odontológicos.
+                    Administra tus pacientes, citas y tratamientos desde un solo lugar.
+                </p>
+
+                <span class="badge bg-light text-primary px-3 py-2">
+                    <i class="bi bi-calendar3"></i>
+                    @DateTime.Now.ToString("dddd, dd 'de' MMMM 'de' yyyy")
+                </span>
+            </div>
+
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <i class="bi bi-hospital"
+                   style="font-size:100px; opacity:.8;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ESTADISTICAS -->
+    <h5 class="section-title">Resumen general</h5>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon"
+                     style="background:#e5f1ff;color:#2878c7;">
+                    <i class="bi bi-people"></i>
+                </div>
+                <div class="stat-number">125</div>
+                <div class="stat-label">Pacientes registrados</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon"
+                     style="background:#e4f8ef;color:#24a36a;">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <div class="stat-number">18</div>
+                <div class="stat-label">Citas de hoy</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon"
+                     style="background:#fff2df;color:#e69a27;">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+                <div class="stat-number">8</div>
+                <div class="stat-label">Odontólogos activos</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon"
+                     style="background:#f1eaff;color:#8b5bd6;">
+                    <i class="bi bi-currency-dollar"></i>
+                </div>
+                <div class="stat-number">S/ 2,850</div>
+                <div class="stat-label">Ingresos del mes</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ACCESOS RAPIDOS -->
+    <h5 class="section-title">Accesos rápidos</h5>
+
+    <div class="row g-3 mb-4">
+
+        <!-- Atención y agenda -->
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Pacientes" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-people"></i></div>
+                <h6>Pacientes</h6>
+                <p>Administrar pacientes registrados.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Odontologoes" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-person-badge"></i></div>
+                <h6>Odontólogos</h6>
+                <p>Gestionar profesionales.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="HorarioOdontologos" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-clock-history"></i></div>
+                <h6>Horarios odontólogos</h6>
+                <p>Turnos y disponibilidad médica.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Especialidads" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-clipboard2-pulse"></i></div>
+                <h6>Especialidades</h6>
+                <p>Administrar especialidades dentales.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Citas" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-calendar-week"></i></div>
+                <h6>Citas</h6>
+                <p>Programar y consultar citas.</p>
+            </a>
+        </div>
+
+        <!-- Historia clínica y odontograma -->
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="HistoriasClinicas" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-file-medical"></i></div>
+                <h6>Historias clínicas</h6>
+                <p>Consultar información clínica.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="AntecedenteMedicos" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-journal-medical"></i></div>
+                <h6>Antecedentes médicos</h6>
+                <p>Historial médico y alergias.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="DetalleHistorias" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-clipboard-check"></i></div>
+                <h6>Detalles de historia</h6>
+                <p>Evoluciones y atenciones clínicas.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Odontogramas" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-grid-3x3-gap"></i></div>
+                <h6>Odontograma</h6>
+                <p>Registro y estado dental.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="PiezaDentales" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-emoji-smile"></i></div>
+                <h6>Piezas dentales</h6>
+                <p>Catálogo de piezas dentales.</p>
+            </a>
+        </div>
+
+        <!-- Tratamientos y presupuestos -->
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="CategoriaTratamiento" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-tags"></i></div>
+                <h6>Categorías tratamiento</h6>
+                <p>Clasificar tipos de tratamiento.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Tratamiento" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-heart-pulse"></i></div>
+                <h6>Tratamientos</h6>
+                <p>Gestionar tratamientos dentales.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Presupuestos" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-calculator"></i></div>
+                <h6>Presupuestos</h6>
+                <p>Cotizaciones y planes dentales.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="PresupuestoDetalles" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-list-ol"></i></div>
+                <h6>Detalles presupuesto</h6>
+                <p>Ítems y costos por presupuesto.</p>
+            </a>
+        </div>
+
+        <!-- Pagos, inventario y seguridad -->
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Pagos" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-wallet2"></i></div>
+                <h6>Pagos</h6>
+                <p>Administrar pagos realizados.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="DetallePagos" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-receipt"></i></div>
+                <h6>Detalles de pago</h6>
+                <p>Desglose de cobros y abonos.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Materiales" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-box-seam"></i></div>
+                <h6>Materiales</h6>
+                <p>Catálogo de insumos y materiales.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="MovimientoInventarios" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-arrow-left-right"></i></div>
+                <h6>Movimientos inventario</h6>
+                <p>Entradas y salidas de stock.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Usuarios" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-person-gear"></i></div>
+                <h6>Usuarios</h6>
+                <p>Administrar cuentas del sistema.</p>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-xl-3">
+            <a asp-controller="Roles" asp-action="Index" class="module-card">
+                <div class="module-icon"><i class="bi bi-shield-lock"></i></div>
+                <h6>Roles</h6>
+                <p>Configurar permisos y accesos.</p>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- CITAS Y ACTIVIDAD -->
+    <div class="row g-3">
+
+        <div class="col-lg-8">
+            <div class="content-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-title mb-0">Próximas citas</h5>
+                    <a asp-controller="Citas"
+                       asp-action="Index"
+                       class="btn btn-sm btn-outline-primary">
+                        Ver todas
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Odontólogo</th>
+                                <th>Hora</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Juan Pérez</td>
+                                <td>Dra. García</td>
+                                <td>09:00 AM</td>
+                                <td>
+                                    <span class="badge bg-success">Confirmada</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>María López</td>
+                                <td>Dr. Ramírez</td>
+                                <td>10:30 AM</td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">Pendiente</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Carlos Torres</td>
+                                <td>Dra. García</td>
+                                <td>11:30 AM</td>
+                                <td>
+                                    <span class="badge bg-success">Confirmada</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Lucía Ramos</td>
+                                <td>Dr. Sánchez</td>
+                                <td>02:00 PM</td>
+                                <td>
+                                    <span class="badge bg-info">En atención</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="content-card">
+                <h5 class="section-title">Actividad reciente</h5>
+
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                    <div>
+                        <strong>Nuevo paciente</strong>
+                        <p class="text-muted small mb-0">
+                            Registro de paciente realizado.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="bi bi-calendar-plus"></i>
+                    </div>
+                    <div>
+                        <strong>Nueva cita</strong>
+                        <p class="text-muted small mb-0">
+                            Se programó una nueva cita.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div>
+                        <strong>Pago registrado</strong>
+                        <p class="text-muted small mb-0">
+                            Se registró un nuevo pago.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <div>
+                        <strong>Odontólogo registrado</strong>
+                        <p class="text-muted small mb-0">
+                            Se agregó un profesional.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center text-muted mt-4 small">
+        SmileTech © @DateTime.Now.Year - Sistema de Gestión Odontológica
+    </div>
+
+</div>
