@@ -26,5 +26,15 @@
         public DateTime? FechaModificacion { get; set; }
 
         public bool Activo { get; set; } = true;
+
+        // Campos calculados desde los stored procedures (no se mapean a la BD)
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public string NombrePaciente { get; set; }
+
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public string NombreOdontologo { get; set; }
+
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public string NombreEspecialidad { get; set; }
     }
 }

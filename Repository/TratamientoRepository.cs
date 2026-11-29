@@ -37,6 +37,8 @@ namespace SmileTech.Repository
                             Precio = reader.GetDecimal(4),
                             DuracionMinutos = reader.GetInt32(5),
                             Activo = reader.GetBoolean(6),
+                            // La columna 7 del SP trae el nombre de la categoría
+                            Categoria = new CategoriaTratamiento { Nombre = reader.GetString(7) },
                         });
                     }
                     await reader.NextResultAsync();

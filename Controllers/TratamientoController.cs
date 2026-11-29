@@ -99,7 +99,7 @@ namespace SmileTech.Controllers
         // POST: Categoria/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,Descripcion,Precio,DuracionMinutos,Activo")] Tratamiento tratamiento)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,Descripcion,Precio,DuracionMinutos,Activo,CategoriaTratamientoId")] Tratamiento tratamiento)
         {
             if (id != tratamiento.Id)
             {

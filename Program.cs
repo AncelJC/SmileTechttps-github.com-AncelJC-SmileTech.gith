@@ -6,6 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddScoped<EspecialidadRepository>();
 builder.Services.AddScoped<OdontologoRepository>();
+builder.Services.AddScoped<PacienteRepository>();
+builder.Services.AddScoped<CitaRepository>();
 builder.Services.AddScoped<TratamientoRepository>();
 builder.Services.AddScoped<CategoriaTratamientoRepository>();
 // Add services to the container.
